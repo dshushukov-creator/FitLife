@@ -36,10 +36,12 @@ def greeting(greeting_text: str) -> None:
 
 
 def _ask_name() -> str:
+    """Ввод имени"""
     return input("Пожалуйста введите ваше имя: ").strip().title()
 
 
 def _ask_age() -> int:
+    """Ввод возраста"""
     while True:
         try:
             return int(input("Введите ваш возраст: "))
@@ -48,6 +50,7 @@ def _ask_age() -> int:
 
 
 def _ask_weight() -> float:
+    """Ввод веса в кг"""
     while True:
         try:
             weight = input("Введите ваш вес в [кг]: ").replace(",", ".")
@@ -57,6 +60,7 @@ def _ask_weight() -> float:
 
 
 def _ask_height() -> float:
+    """Ввод роста в м"""
     while True:
         try:
             height = input("Введите ваш рост в [м]: ").replace(",", ".")
@@ -66,7 +70,7 @@ def _ask_height() -> float:
 
 
 def get_user_information(request: str) -> Union[str, int, float]:
-    """Запрашивает информацию у пользователя по запрошенному индексу."""
+    """Запрашивает информацию у пользователя по запрошенному индексу"""
     if request == NAME:
         return _ask_name()
     elif request == AGE:
