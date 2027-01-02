@@ -3,8 +3,9 @@
 # импорт модулей
 import sys
 import io
-from colorama import Fore, Style
 from typing import Union, cast
+
+from colorama import Fore, Style
 
 # принудительно переключаем stdout/stderr на UTF-8,
 if sys.platform == "win32":
@@ -147,6 +148,7 @@ def print_body_metrics(user_name: str,
         f"{water_needed} мл или "
         f"{round(water_needed / 1000, 1)} л."
     )
+    bmi_category = get_bmi_category(bmi)
     print(
         f"\nВы ввели следующую информацию:\n"
         f"Имя      : {user_name}.\n"
@@ -155,7 +157,7 @@ def print_body_metrics(user_name: str,
         f"Рост     : {user_height} м.\n"
         f"\n"
         f"Индекс массы тела составляет: {bmi} кг/м2.\n"
-        f"Оценка ИМТ по шкале ВОЗ:\n{get_bmi_category(bmi)}\n"
+        f"Оценка ИМТ по шкале ВОЗ:\n{bmi_category}\n"
         f"Минимальная норма потребления воды составляет: "
         f"{water_line}"
     )
@@ -176,6 +178,6 @@ if __name__ == "__main__":
         user_weight,
         user_height,
         bmi,
-        water_needed
+        water_needed,
     )
     print("Расчет окончен. Будьте здоровы!")
