@@ -1,8 +1,8 @@
 # Проект FitLife - MVP версия 1.0
 
 # импорт модулей
-import sys
 import io
+import sys
 from typing import Union, cast
 
 from colorama import Fore, Style
@@ -85,7 +85,7 @@ def get_user_information(request: str) -> Union[str, int, float]:
 
 
 def get_body_metrics(user_weight: float,
-                     user_height: float) -> tuple[float, float]:
+                     user_height: float,) -> tuple[float, float]:
     """Функция расчета ИМТ и потребления воды"""
     bmi = round(user_weight / (user_height ** 2), 1)
     water_needed = round(user_weight * 30, 2)
@@ -141,7 +141,7 @@ def print_body_metrics(user_name: str,
                        user_weight: float,
                        user_height: float,
                        bmi: float,
-                       water_needed: float) -> None:
+                       water_needed: float,) -> None:
     """Вывод информации и итоговых результатов на экран"""
     print("=" * 60)
     water_line = (
